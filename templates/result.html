@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge AI - Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <h1>SkillBridge AI</h1>
+            <p>Your Resume Skill Gap Analysis</p>
+        </header>
+
+        <!-- Career Readiness Score -->
+        <section class="score-section">
+
+            <h2>Career Readiness Score</h2>
+
+            <div class="readiness-circle">
+                <span>{{ results.career_readiness_score }}%</span>
+            </div>
+
+            <p>Your overall resume alignment indicator for this job.</p>
+
+            <h2>Resume Match Score</h2>
+
+            <div class="score-circle">
+                <span>{{ results.match_percentage }}%</span>
+            </div>
+
+            <p>Percentage of required skills found in your resume.</p>
+
+            <h2>Content Similarity Score</h2>
+
+            <div class="similarity-score">
+                {{ results.content_similarity }}%
+            </div>
+
+            <p>Text similarity between your resume and the job description.</p>
+
+            <p class="score-note">
+                Career Readiness Score = 70% Skill Match + 30% Content Similarity.
+                This is an indicative score, not a prediction of hiring success.
+            </p>
+
+        </section>
+
+        <!-- Job Description Matching Analysis -->
+        <section class="job-match-section">
+
+            <h2>Job Description Matching Analysis</h2>
+
+            <p class="job-match-description">
+                We compared the skills detected in your resume with
+                the skills required in the job description.
+            </p>
+
+            <div class="job-match-summary">
+
+                <div class="job-match-percentage">
+                    <span>{{ results.match_percentage }}%</span>
+                    <p>Overall Job Match</p>
+                </div>
+
+                <div class="job-match-statistics">
+
+                    <div class="job-stat">
+                        <span class="stat-number">
+                            {{ results.required_skills|length }}
+                        </span>
+                        <span class="stat-label">Required Skills</span>
+                    </div>
+
+                    <div class="job-stat">
+                        <span class="stat-number">
+                            {{ results.matched_skills|length }}
+                        </span>
+                        <span class="stat-label">Matched Skills</span>
+                    </div>
+
+                    <div class="job-stat">
+                        <span class="stat-number">
+                            {{ results.missing_skills|length }}
+                        </span>
+                        <span class="stat-label">Missing Skills</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="job-match-progress-track">
+                <div
+                    id="job-match-progress-fill"
+                    class="job-match-progress-fill"
+                    data-progress="{{ results.match_percentage }}">
+                </div>
+            </div>
+
+            <h3>Skills Required by the Job</h3>
+
+            <div class="skill-list">
+
+                {% for skill in results.required_skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% else %}
+                    <p>No supported skills detected.</p>
+                {% endfor %}
+
+            </div>
+
+            <h3>Skills You Already Have</h3>
+
+            <div class="skill-list">
+
+                {% for skill in results.matched_skills %}
+                    <span class="skill-tag matched">{{ skill }}</span>
+                {% else %}
+                    <p>No matching skills detected.</p>
+                {% endfor %}
+
+            </div>
+
+            <h3>Skills You Need to Improve</h3>
+
+            <div class="skill-list">
+
+                {% for skill in results.missing_skills %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                {% else %}
+                    <p>Excellent! You have all the detected required skills.</p>
+                {% endfor %}
+
+            </div>
+
+            <div class="job-match-insight">
+
+                {% if results.match_percentage >= 80 %}
+
+                    <h3>Excellent Skill Match!</h3>
+
+                    <p>
+                        Your resume contains most of the skills detected
+                        in this job description. Continue strengthening
+                        your practical experience.
+                    </p>
+
+                {% elif results.match_percentage >= 50 %}
+
+                    <h3>Good Progress!</h3>
+
+                    <p>
+                        You already have several required skills.
+                        Focus on learning the missing skills to improve
+                        your job match.
+                    </p>
+
+                {% else %}
+
+                    <h3>Learning Opportunity!</h3>
+
+                    <p>
+                        Your resume currently matches a smaller portion
+                        of the detected job requirements. Follow the
+                        learning recommendations below to build your skills.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- NEW: Resume Improvement Assistant -->
+        <section class="resume-improvement-section">
+
+            <h2>Resume Improvement Assistant</h2>
+
+            <p>
+                Review your resume wording, check important sections,
+                and get suggestions to improve your resume for the selected job.
+            </p>
+
+            <!-- Weak Sentence Improvements -->
+            <div class="improvement-subsection">
+
+                <h3>Improve Your Resume Wording</h3>
+
+                {% for item in resume_improvements.improvements %}
+
+                    <div class="improvement-card">
+
+                        <p><strong>Original wording:</strong></p>
+
+                        <p class="original-text">
+                            {{ item.original }}
+                        </p>
+
+                        <p><strong>Suggested wording:</strong></p>
+
+                        <p class="suggested-text">
+                            {{ item.suggested }}
+                        </p>
+
+                        <p class="improvement-reason">
+                            {{ item.reason }}
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <p>
+                        No common weak phrases were detected.
+                        Continue using clear, action-oriented descriptions.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Resume Section Analysis -->
+            <div class="improvement-subsection">
+
+                <h3>Resume Section Analysis</h3>
+
+                <p><strong>Sections detected in your resume:</strong></p>
+
+                <div class="skill-list">
+
+                    {% for section in resume_improvements.present_sections %}
+
+                        <span class="skill-tag matched">
+                            {{ section }}
+                        </span>
+
+                    {% else %}
+
+                        <p>No common resume sections were detected.</p>
+
+                    {% endfor %}
+
+                </div>
+
+                <p><strong>Sections you may need to add:</strong></p>
+
+                <div class="skill-list">
+
+                    {% for section in resume_improvements.missing_sections %}
+
+                        <span class="skill-tag missing">
+                            {{ section }}
+                        </span>
+
+                    {% else %}
+
+                        <p>All the common resume sections were detected!</p>
+
+                    {% endfor %}
+
+                </div>
+
+                <p class="improvement-note">
+                    These are general suggestions. Include a section only
+                    when it is relevant to your background.
+                </p>
+
+            </div>
+
+            <!-- Job-Specific Suggestions -->
+            <div class="improvement-subsection">
+
+                <h3>Suggestions for Your Target Job</h3>
+
+                {% for tip in resume_improvements.job_tips %}
+
+                    <div class="job-tip-card">
+                        <span class="tip-icon">✓</span>
+                        <p>{{ tip }}</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Career Role Recommendations -->
+        <section class="career-role-section">
+
+            <h2>Top 3 Recommended Career Roles</h2>
+
+            <p>
+                These roles are suggested based on the skills detected in your resume.
+            </p>
+
+            {% for role in career_recommendations %}
+
+                <div class="career-role-card">
+
+                    <div class="career-role-header">
+
+                        <h3>{{ loop.index }}. {{ role.role }}</h3>
+
+                        <span class="role-score">
+                            {{ role.score }}% Match
+                        </span>
+
+                    </div>
+
+                    <p><strong>Skills You Already Have:</strong></p>
+
+                    <div class="skill-list">
+
+                        {% for skill in role.matched_skills %}
+                            <span class="skill-tag matched">{{ skill }}</span>
+                        {% else %}
+                            <span>No matching skills detected.</span>
+                        {% endfor %}
+
+                    </div>
+
+                    <p><strong>Skills to Learn:</strong></p>
+
+                    <div class="skill-list">
+
+                        {% for skill in role.missing_skills %}
+                            <span class="skill-tag missing">{{ skill }}</span>
+                        {% else %}
+                            <span>You have all the listed skills for this role!</span>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Skills Found in Resume -->
+        <section class="skill-section">
+
+            <h2>Skills Found in Your Resume</h2>
+
+            <div class="skill-list">
+
+                {% for skill in results.resume_skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% else %}
+                    <p>No supported skills were found.</p>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Personalized Learning Recommendations -->
+        <section class="recommendation-section">
+
+            <h2>Personalized Learning Recommendations</h2>
+
+            {% for item in recommendations %}
+
+                <div class="recommendation-card">
+
+                    <h3>{{ item.skill }}</h3>
+
+                    <p><strong>Course:</strong> {{ item.course }}</p>
+
+                    <p><strong>Platform:</strong> {{ item.platform }}</p>
+
+                    <a href="{{ item.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="resource-link">
+                        Start Learning
+                    </a>
+
+                    <p class="project-text">
+                        <strong>Practice Project:</strong> {{ item.project }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    You already have all the skills detected in this job description!
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Personalized Interview Preparation -->
+        <section class="interview-section">
+
+            <h2>Personalized Interview Preparation</h2>
+
+            <p>
+                Practise these technical questions and check your sample answers
+                to prepare for your interviews.
+            </p>
+
+            <div class="practice-progress">
+
+                <h3>Your Practice Progress</h3>
+
+                <p id="progress-text">0 of 0 questions completed</p>
+
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+
+                <p id="progress-percentage">0% Completed</p>
+
+            </div>
+
+            {% set question_number = namespace(value=0) %}
+
+            {% for skill, questions in interview_questions.items() %}
+
+                <div class="interview-card">
+
+                    <h3>{{ skill }} Interview Questions</h3>
+
+                    {% for item in questions %}
+
+                        {% set question_number.value = question_number.value + 1 %}
+
+                        <div class="practice-question">
+
+                            <p class="question-text">
+                                <strong>
+                                    Question {{ question_number.value }}:
+                                </strong>
+
+                                {{ item.question }}
+                            </p>
+
+                            <button
+                                type="button"
+                                class="answer-button"
+                                onclick="toggleAnswer(this)">
+                                Show Answer
+                            </button>
+
+                            <div class="sample-answer" hidden>
+
+                                <strong>Sample Answer:</strong>
+
+                                <p>{{ item.answer }}</p>
+
+                            </div>
+
+                            <label class="practice-check">
+
+                                <input
+                                    type="checkbox"
+                                    class="practice-checkbox"
+                                    onchange="updateProgress()">
+
+                                Mark as Practised
+
+                            </label>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    Great! No missing skills were detected.
+                    Keep practising your existing technical skills!
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Personalized Learning Roadmap -->
+        <section class="roadmap-section">
+
+            <h2>Your Personalized Learning Roadmap</h2>
+
+            {% for stage in roadmap %}
+
+                <div class="roadmap-card">
+
+                    <span class="week-label">
+                        Stage {{ stage.stage }}
+                    </span>
+
+                    <h3>{{ stage.skill }}</h3>
+
+                    <p>
+                        <strong>Learning Task:</strong> {{ stage.task }}
+                    </p>
+
+                    <p>
+                        <strong>Project:</strong> {{ stage.project }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    No additional learning stages are needed based on this analysis.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- PDF Download -->
+        <section class="download-section">
+
+            <h2>Your Report Is Ready!</h2>
+
+            <p>
+                Download your resume analysis, career readiness score,
+                job match analysis, skill gaps, recommendations,
+                interview questions, and roadmap as a PDF.
+            </p>
+
+            <a href="{{ url_for('download_report', filename=report_filename) }}"
+               class="download-button">
+                Download PDF Report
+            </a>
+
+        </section>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            Analyze Another Resume
+        </a>
+
+    </div>
+
+    <script>
+
+        // Show and hide sample answers
+        function toggleAnswer(button) {
+
+            const answer = button.nextElementSibling;
+
+            if (answer.hidden) {
+                answer.hidden = false;
+                button.textContent = "Hide Answer";
+            } else {
+                answer.hidden = true;
+                button.textContent = "Show Answer";
+            }
+
+        }
+
+        // Update interview practice progress
+        function updateProgress() {
+
+            const checkboxes = document.querySelectorAll(
+                ".practice-checkbox"
+            );
+
+            const completed = document.querySelectorAll(
+                ".practice-checkbox:checked"
+            ).length;
+
+            const total = checkboxes.length;
+
+            const percentage = total > 0
+                ? Math.round((completed / total) * 100)
+                : 0;
+
+            document.getElementById("progress-text").textContent =
+                completed + " of " + total + " questions completed";
+
+            document.getElementById("progress-percentage").textContent =
+                percentage + "% Completed";
+
+            document.getElementById("progress-fill").style.width =
+                percentage + "%";
+
+        }
+
+        // Update job match progress bar
+        function updateJobMatchProgress() {
+
+            const progressBar = document.getElementById(
+                "job-match-progress-fill"
+            );
+
+            if (progressBar) {
+
+                let percentage = Number(
+                    progressBar.dataset.progress
+                );
+
+                if (!Number.isFinite(percentage)) {
+                    percentage = 0;
+                }
+
+                percentage = Math.max(
+                    0,
+                    Math.min(100, percentage)
+                );
+
+                progressBar.style.width = percentage + "%";
+
+            }
+
+        }
+
+        updateProgress();
+        updateJobMatchProgress();
+
+    </script>
+
+</body>
+</html>

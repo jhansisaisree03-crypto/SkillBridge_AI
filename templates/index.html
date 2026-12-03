@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge AI | Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <main class="home-container">
+
+        <header class="home-header">
+            <a href="/" class="brand">
+                <span class="brand-icon">SB</span>
+                <span>SkillBridge <strong>AI</strong></span>
+            </a>
+            <span class="header-label">RESUME INTELLIGENCE</span>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-tag">YOUR CAREER, YOUR NEXT STEP</span>
+
+                <h1>Turn your resume into a <span>career roadmap.</span></h1>
+
+                <p>
+                    Discover how well your skills match your dream role.
+                    Identify skill gaps and get a clearer direction for your career.
+                </p>
+
+                <div class="hero-points">
+                    <span>✓ Resume analysis</span>
+                    <span>✓ Skill gap detection</span>
+                    <span>✓ Learning roadmap</span>
+                </div>
+            </div>
+
+            <div class="hero-decoration" aria-hidden="true">
+                <div class="decoration-card decoration-card-back">
+                    <span class="decoration-small">SKILL ANALYSIS</span>
+                    <div class="decoration-line long"></div>
+                    <div class="decoration-line medium"></div>
+                    <div class="decoration-line short"></div>
+                </div>
+
+                <div class="decoration-card decoration-card-front">
+                    <div class="decoration-check">✓</div>
+                    <strong>Career growth starts here</strong>
+                    <span>Understand your next move</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="upload-box">
+
+            <div class="form-heading">
+                <span class="form-step">START YOUR ANALYSIS</span>
+                <h2>Let's review your resume</h2>
+                <p>Upload your resume and add the job description you're targeting.</p>
+            </div>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="resume">1. Upload your resume</label>
+
+                    <div class="file-upload-area">
+                        <div class="upload-icon">↑</div>
+                        <div class="upload-text">
+                            <strong>Choose your resume file</strong>
+                            <span>PDF or DOCX format · Maximum file size as supported by the app</span>
+                        </div>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf,.docx"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_description">2. Paste the job description</label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        rows="8"
+                        placeholder="Paste the job description here...
+
+For example:
+We are looking for a Python Developer with knowledge of Python, SQL, Flask, REST APIs and problem-solving..."
+                        required
+                    ></textarea>
+
+                    <div class="textarea-note">
+                        <span>Include the role requirements and skills for a better comparison.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="analyze-button">
+                    Analyze My Resume
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="privacy-note">
+                    Your resume is used to generate your analysis report.
+                </p>
+
+            </form>
+        </section>
+
+        <footer class="home-footer">
+            <p>SkillBridge AI · Build skills. Bridge gaps. Move forward.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

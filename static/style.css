@@ -1,0 +1,1166 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* =====================================
+   HOME PAGE
+===================================== */
+
+.home-page {
+    min-height: 100vh;
+    padding: 0;
+    background:
+        radial-gradient(circle at 10% 10%, #e0e7ff 0, transparent 30%),
+        linear-gradient(135deg, #f8faff, #eef2ff);
+}
+
+.home-container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+.home-header {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #1e1b4b;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand strong {
+    color: #6366f1;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: white;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.header-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Hero section */
+
+.hero-section {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 55px 0 45px;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    margin: 20px 0 15px;
+    color: #1e1b4b;
+    font-size: 43px;
+    line-height: 1.2;
+}
+
+.hero-content h1 span {
+    color: #6366f1;
+}
+
+.hero-content > p {
+    max-width: 560px;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 23px;
+}
+
+.hero-points span {
+    color: #475569;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Hero decorative cards */
+
+.hero-decoration {
+    position: relative;
+    width: 300px;
+    min-width: 260px;
+    height: 220px;
+}
+
+.decoration-card {
+    position: absolute;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(30, 27, 75, 0.09);
+}
+
+.decoration-card-back {
+    top: 5px;
+    right: 5px;
+    width: 220px;
+    height: 145px;
+    transform: rotate(6deg);
+}
+
+.decoration-small {
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.decoration-line {
+    height: 8px;
+    margin-top: 13px;
+    background: #e0e7ff;
+    border-radius: 10px;
+}
+
+.decoration-line.long {
+    width: 100%;
+}
+
+.decoration-line.medium {
+    width: 75%;
+}
+
+.decoration-line.short {
+    width: 48%;
+}
+
+.decoration-card-front {
+    right: 45px;
+    bottom: 5px;
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.decoration-check {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 50%;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.decoration-card-front strong {
+    color: #1e1b4b;
+    font-size: 14px;
+}
+
+.decoration-card-front span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Upload form card */
+
+.upload-box {
+    max-width: 850px;
+    margin: 10px auto 55px;
+    padding: 38px 42px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 18px 55px rgba(30, 27, 75, 0.09);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-step {
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.form-heading h2 {
+    margin: 10px 0;
+    color: #1e1b4b;
+    font-size: 27px;
+}
+
+.form-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Resume file upload */
+
+.file-upload-area {
+    position: relative;
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: #f8faff;
+    border: 2px dashed #a5b4fc;
+    border-radius: 13px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.file-upload-area:hover {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 12px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.upload-text strong {
+    color: #1e1b4b;
+    font-size: 14px;
+}
+
+.upload-text span {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.file-upload-area input[type="file"] {
+    width: 100%;
+    max-width: 260px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.file-upload-area input[type="file"]::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 8px;
+    background: #4338ca;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.file-upload-area input[type="file"]::file-selector-button:hover {
+    background: #312e81;
+}
+
+/* Job description textarea */
+
+.form-group textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 17px;
+    background: #fbfcff;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    outline: none;
+    resize: vertical;
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.textarea-note {
+    margin-top: 9px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Analyze button */
+
+.analyze-button {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analyze-button span {
+    font-size: 21px;
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(67, 56, 202, 0.25);
+}
+
+.privacy-note {
+    margin: 15px 0 0;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 11px;
+}
+
+.home-footer {
+    padding: 0 0 25px;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* =====================================
+   RESULTS PAGE
+===================================== */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #4338ca;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #64748b;
+}
+
+.score-section,
+.skill-section,
+.recommendation-section,
+.roadmap-section,
+.download-section,
+.career-role-section,
+.interview-section,
+.job-match-section,
+.resume-improvement-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.score-section {
+    text-align: center;
+}
+
+.score-section h2,
+.skill-section h2,
+.recommendation-section h2,
+.roadmap-section h2,
+.download-section h2,
+.career-role-section h2,
+.interview-section h2,
+.job-match-section h2,
+.resume-improvement-section h2 {
+    color: #4338ca;
+    margin-top: 0;
+}
+
+.readiness-circle {
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    border: 8px solid #ddd6fe;
+    box-shadow: 0 5px 20px rgba(67, 56, 202, 0.2);
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: #4338ca;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.similarity-score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4338ca;
+    margin: 15px 0;
+}
+
+.score-note {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Skills */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 20px;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 14px;
+}
+
+.skill-tag.matched {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.skill-tag.missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Recommendations and roadmap */
+
+.recommendation-card,
+.roadmap-card {
+    padding: 20px;
+    margin-top: 15px;
+    background: #f8fafc;
+    border-left: 5px solid #4338ca;
+    border-radius: 8px;
+}
+
+.recommendation-card h3,
+.roadmap-card h3 {
+    color: #3730a3;
+    margin-top: 0;
+}
+
+.resource-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 11px 20px;
+    background: linear-gradient(135deg, #2563eb, #4338ca);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.resource-link::after {
+    content: "↗";
+    font-size: 16px;
+}
+
+.resource-link:hover {
+    background: linear-gradient(135deg, #1d4ed8, #3730a3);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.28);
+}
+
+.resource-link:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.project-text {
+    margin-top: 12px;
+    color: #475569;
+}
+
+.week-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Job description matching */
+
+.job-match-description {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.job-match-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 22px 0;
+    padding: 24px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 12px;
+}
+
+.job-match-percentage {
+    color: #4338ca;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.job-match-statistics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.job-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-number {
+    color: #1e1b4b;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.job-match-progress-track {
+    width: 100%;
+    height: 14px;
+    margin: 18px 0;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.job-match-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4338ca, #8b5cf6);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.job-match-insight {
+    margin-top: 18px;
+    padding: 15px;
+    background: #eef2ff;
+    border-left: 4px solid #6366f1;
+    border-radius: 8px;
+    color: #3730a3;
+    line-height: 1.6;
+}
+
+/* Career role recommendations */
+
+.career-role-section > p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.career-role-card {
+    padding: 22px;
+    margin-top: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #4338ca;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.career-role-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(67, 56, 202, 0.10);
+}
+
+.career-role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.career-role-header h3 {
+    color: #3730a3;
+    margin: 0;
+    font-size: 20px;
+}
+
+.role-score {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.career-role-card p {
+    margin: 16px 0 10px;
+    color: #334155;
+}
+
+.career-role-card .skill-list {
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   RESUME IMPROVEMENT ASSISTANT
+===================================== */
+
+.resume-improvement-section > p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.improvement-subsection {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.improvement-subsection h3 {
+    margin-top: 0;
+    margin-bottom: 17px;
+    color: #3730a3;
+    font-size: 18px;
+}
+
+.improvement-subsection > p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* Original and suggested wording */
+
+.improvement-card {
+    margin-top: 15px;
+    padding: 19px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    border-left: 5px solid #f59e0b;
+}
+
+.improvement-card p {
+    line-height: 1.7;
+}
+
+.improvement-card > p:first-child {
+    margin-top: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.original-text {
+    padding: 12px 14px;
+    background: #fff7ed;
+    border-radius: 7px;
+    color: #9a3412;
+    font-size: 14px;
+}
+
+.suggested-text {
+    padding: 12px 14px;
+    background: #ecfdf5;
+    border-radius: 7px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.improvement-reason {
+    margin-bottom: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Resume section analysis */
+
+.improvement-subsection .skill-list {
+    margin: 12px 0 20px;
+}
+
+.improvement-note {
+    margin-top: 15px;
+    padding: 12px;
+    background: #eef2ff;
+    border-radius: 8px;
+    color: #4338ca !important;
+    font-size: 12px;
+}
+
+/* Job-specific suggestions */
+
+.job-tip-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 12px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.tip-icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.job-tip-card p {
+    margin: 2px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   INTERVIEW PREPARATION
+===================================== */
+
+.interview-section > p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.interview-card {
+    padding: 22px;
+    margin-top: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #7c3aed;
+    border-radius: 10px;
+}
+
+.interview-card h3 {
+    color: #3730a3;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 19px;
+}
+
+/* Practice progress tracker */
+
+.practice-progress {
+    padding: 20px;
+    margin: 22px 0;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+}
+
+.practice-progress h3 {
+    color: #3730a3;
+    margin-top: 0;
+}
+
+.practice-progress p {
+    color: #475569;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #ddd6fe;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4338ca, #7c3aed);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Individual practice questions */
+
+.practice-question {
+    padding: 18px;
+    margin: 14px 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.question-text {
+    color: #334155;
+    line-height: 1.7;
+    margin-top: 0;
+}
+
+.answer-button {
+    padding: 9px 16px;
+    background: #4338ca;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.answer-button:hover {
+    background: #312e81;
+}
+
+.sample-answer {
+    margin-top: 14px;
+    padding: 15px;
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    border-radius: 7px;
+    color: #166534;
+    line-height: 1.7;
+}
+
+.sample-answer p {
+    margin-bottom: 0;
+}
+
+.practice-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    color: #475569;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.practice-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #4338ca;
+    cursor: pointer;
+}
+
+/* Download section */
+
+.download-section {
+    text-align: center;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+}
+
+.download-section p {
+    color: #475569;
+    margin-bottom: 22px;
+}
+
+.download-button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.download-button:hover {
+    background: #312e81;
+}
+
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 12px 22px;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.back-link:hover {
+    background: #312e81;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 800px) {
+    .hero-section {
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .hero-decoration {
+        width: 240px;
+        min-width: 220px;
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .home-container {
+        padding: 0 17px;
+    }
+
+    .home-header {
+        min-height: 70px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-section {
+        display: block;
+        padding: 42px 0 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-points {
+        gap: 12px;
+    }
+
+    .hero-points span {
+        font-size: 11px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .upload-box {
+        margin: 5px auto 35px;
+        padding: 25px 18px;
+        border-radius: 15px;
+    }
+
+    .form-heading h2 {
+        font-size: 23px;
+    }
+
+    .file-upload-area {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .file-upload-area input[type="file"] {
+        max-width: 100%;
+    }
+
+    .score-section,
+    .skill-section,
+    .recommendation-section,
+    .roadmap-section,
+    .download-section,
+    .career-role-section,
+    .interview-section,
+    .job-match-section,
+    .resume-improvement-section {
+        padding: 18px;
+    }
+
+    .career-role-card,
+    .interview-card {
+        padding: 16px;
+    }
+
+    .career-role-header h3 {
+        font-size: 18px;
+    }
+
+    .practice-question {
+        padding: 14px;
+    }
+
+    .job-match-summary {
+        padding: 18px;
+    }
+
+    .job-match-percentage {
+        font-size: 35px;
+    }
+
+    .job-match-statistics {
+        gap: 18px;
+    }
+
+    .improvement-subsection {
+        padding: 15px;
+    }
+
+    .improvement-card {
+        padding: 14px;
+    }
+
+    .resource-link {
+        width: 100%;
+        max-width: 220px;
+    }
+}

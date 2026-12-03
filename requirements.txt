@@ -1,0 +1,7 @@
+
+Flask
+PyMuPDF
+python-docx
+scikit-learn
+reportlab
+gunicorn
