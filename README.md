@@ -119,3 +119,16 @@ The main objective of SkillBridge AI is to bridge the gap between academic skill
 ---
 
 *Empowering students to identify skill gaps, improve their abilities, and become career-ready.*
+## 📸 Project Screenshots
+
+### 1. Home Page
+![SkillBridge AI Home Page](home.png)
+
+### 2. Analysis Results
+![Analysis Results](results.png)
+
+### 3. Career Recommendations
+![Career Recommendations](recommendations.png)
+
+### 4. PDF Report
+![Generated PDF Report](pdf-report.png)
