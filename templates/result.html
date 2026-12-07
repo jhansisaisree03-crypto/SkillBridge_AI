@@ -4,625 +4,1879 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillBridge AI - Analysis Results</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>SkillBridge AI | Analysis Results</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080817;
+            --panel: #15152e;
+            --purple: #986bff;
+            --cyan: #4be5f2;
+            --white: #f8f7ff;
+            --muted: #aaa7c7;
+            --border: rgba(174,150,255,.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(115,65,230,.18), transparent 35%),
+                radial-gradient(ellipse at 95% 30%, rgba(40,180,220,.08), transparent 30%),
+                var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            isolation: isolate;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           3D NEURAL BACKGROUND
+        ===================================== */
+
+        .neural-background {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: .8;
+        }
+
+        #neuralCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            animation: ambientFloat 12s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: rgba(121,73,255,.13);
+            top: 5%;
+            left: -180px;
+        }
+
+        .glow-two {
+            background: rgba(42,213,240,.08);
+            right: -180px;
+            bottom: 5%;
+            animation-delay: -5s;
+        }
+
+        @keyframes ambientFloat {
+            from { transform: translateY(-20px) scale(.9); }
+            to { transform: translateY(35px) scale(1.15); }
+        }
+
+        /* =====================================
+           NAVIGATION
+        ===================================== */
+
+        .navbar {
+            position: relative;
+            z-index: 2;
+            width: min(1200px, 92%);
+            height: 80px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 900;
+            transition: .3s;
+        }
+
+        .brand:hover {
+            text-shadow: 0 0 20px rgba(174,140,255,.7);
+        }
+
+        .brand span {
+            color: #ae8cff;
+        }
+
+        .nav-link {
+            color: #c9c5df;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--cyan);
+        }
+
+        /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1150px, 92%);
+            margin: 45px auto 90px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .eyebrow {
+            color: #b99aff;
+            font-size: 11px;
+            letter-spacing: 1.7px;
+            font-weight: 800;
+            text-shadow: 0 0 15px rgba(185,154,255,.4);
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 43px);
+            letter-spacing: -1.8px;
+            margin-top: 13px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #b18aff, #66dff4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           GLASS PANELS
+        ===================================== */
+
+        .panel {
+            position: relative;
+            background: linear-gradient(145deg, rgba(29,27,62,.88), rgba(17,18,42,.93));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 27px;
+            box-shadow: 0 18px 55px rgba(0,0,0,.17);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transform-style: preserve-3d;
+            transition:
+                border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .panel:hover {
+            border-color: rgba(160,125,255,.45);
+            box-shadow:
+                0 22px 55px rgba(0,0,0,.28),
+                0 0 25px rgba(143,99,255,.09);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: -12px;
+            margin-bottom: 23px;
+            line-height: 1.8;
+        }
+
+        .full-panel {
+            margin-bottom: 22px;
+            animation: fadeUp .7s ease both;
+        }
+
+        /* =====================================
+           SCORE CARDS
+        ===================================== */
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 22px;
+        }
+
+        .score-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            min-height: 165px;
+            background: linear-gradient(145deg, rgba(40,35,83,.94), rgba(15,17,42,.96));
+            transform-style: preserve-3d;
+            transition: border-color .3s, box-shadow .3s;
+            animation: fadeUp .8s ease both;
+        }
+
+        .score-card::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            right: -55px;
+            top: -55px;
+            border-radius: 50%;
+            background: rgba(151,104,255,.16);
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .score-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,.07), transparent 70%);
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+        }
+
+        .score-card:hover::before {
+            opacity: 1;
+        }
+
+        .score-card:hover {
+            border-color: rgba(164,128,255,.5);
+            box-shadow: 0 20px 50px rgba(95,61,190,.18);
+        }
+
+        .score-label {
+            color: #c0bbda;
+            font-size: 12px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            transform: translateZ(15px);
+        }
+
+        .score-number {
+            font-size: 39px;
+            font-weight: 900;
+            margin-top: 18px;
+            letter-spacing: -1.5px;
+            position: relative;
+            z-index: 1;
+            transform: translateZ(22px);
+        }
+
+        .score-number span {
+            color: #aaa6c8;
+            font-size: 16px;
+        }
+
+        .purple { color: #b99aff; }
+        .cyan { color: #58e8f3; }
+        .pink { color: #ff9acb; }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255,255,255,.09);
+            border-radius: 20px;
+            margin-top: 16px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #8c5aff, #55e5f3);
+            box-shadow: 0 0 12px rgba(100,180,255,.4);
+            transition: width 1.3s ease;
+        }
+
+        /* =====================================
+           TWO COLUMN LAYOUT
+        ===================================== */
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        /* =====================================
+           SKILLS
+        ===================================== */
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(140,100,255,.13);
+            border: 1px solid rgba(165,132,255,.22);
+            color: #d8caff;
+            transition: .25s ease;
+        }
+
+        .skill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(147,105,255,.15);
+        }
+
+        .skill.good {
+            color: #80f0ce;
+            background: rgba(54,210,160,.09);
+            border-color: rgba(54,210,160,.2);
+        }
+
+        .skill.missing {
+            color: #ffb1cb;
+            background: rgba(255,100,150,.08);
+            border-color: rgba(255,100,150,.2);
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           CONTENT LISTS
+        ===================================== */
+
+        .content-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .content-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.07);
+            color: #e6e2f8;
+            font-size: 12px;
+            line-height: 1.7;
+            transition: .25s;
+        }
+
+        .content-item:hover {
+            border-color: rgba(165,130,255,.35);
+            transform: translateX(4px);
+        }
+
+        /* =====================================
+           CAREER RECOMMENDATIONS
+        ===================================== */
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .role-card {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(130,90,255,.07);
+            border: 1px solid rgba(157,123,255,.19);
+            transform-style: preserve-3d;
+            transition: .3s;
+        }
+
+        .role-card:hover {
+            border-color: rgba(164,128,255,.5);
+            box-shadow: 0 15px 35px rgba(108,74,220,.15);
+        }
+
+        .role-card h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #e8dcff;
+            transform: translateZ(12px);
+        }
+
+        .role-score {
+            font-size: 23px;
+            font-weight: 900;
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .small-label {
+            color: #aaa6c8;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 10px 0 7px;
+        }
+
+        .mini-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-tag {
+            padding: 6px 9px;
+            font-size: 10px;
+            border-radius: 7px;
+            background: rgba(255,255,255,.07);
+            color: #ded9f5;
+        }
+
+        /* =====================================
+           PERSONALIZED LEARNING PATH
+        ===================================== */
+
+        .learning-intro {
+            padding: 23px;
+            border-radius: 16px;
+            background: linear-gradient(110deg, rgba(137,86,255,.15), rgba(58,206,240,.07));
+            border: 1px solid rgba(165,130,255,.19);
+            margin-bottom: 25px;
+        }
+
+        .learning-intro h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+            color: #e7ddff;
+        }
+
+        .learning-intro p {
+            color: #c2bddb;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .learning-card {
+            position: relative;
+            overflow: hidden;
+            padding: 26px;
+            min-height: 285px;
+            border-radius: 19px;
+            background: linear-gradient(145deg, rgba(42,34,83,.88), rgba(18,20,46,.96));
+            border: 1px solid rgba(167,137,255,.23);
+            transform-style: preserve-3d;
+            transition: border-color .3s, box-shadow .3s;
+            box-shadow: 0 15px 35px rgba(0,0,0,.15);
+        }
+
+        .learning-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            right: -65px;
+            top: -65px;
+            border-radius: 50%;
+            background: rgba(143,99,255,.17);
+            filter: blur(25px);
+        }
+
+        .learning-card:hover {
+            border-color: rgba(164,128,255,.58);
+            box-shadow:
+                0 25px 55px rgba(104,65,210,.2),
+                0 0 25px rgba(75,229,242,.08);
+        }
+
+        .learning-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 21px;
+            position: relative;
+            transform: translateZ(20px);
+        }
+
+        .learning-number {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #9d72ff, #633cda);
+            color: white;
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: 0 7px 20px rgba(125,75,230,.25);
+        }
+
+        .learning-badge {
+            padding: 7px 11px;
+            border-radius: 20px;
+            color: #b9a0ff;
+            background: rgba(151,106,255,.12);
+            border: 1px solid rgba(151,106,255,.2);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .7px;
+        }
+
+        .learning-card h3 {
+            color: #eee8ff;
+            font-size: 21px;
+            margin-bottom: 17px;
+            letter-spacing: -.5px;
+            position: relative;
+            transform: translateZ(20px);
+        }
+
+        .learning-detail {
+            padding: 12px 14px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.035);
+            margin-top: 10px;
+            position: relative;
+            transform: translateZ(12px);
+        }
+
+        .learning-detail strong {
+            display: block;
+            color: #a994ff;
+            font-size: 10px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .learning-detail p {
+            color: #d1cce4;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 17px;
+            padding: 12px 17px;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #8755ed, #6439d5);
+            color: #fff !important;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 5px 18px rgba(116,67,220,.2);
+            transition: .2s ease;
+            position: relative;
+            transform: translateZ(15px);
+        }
+
+        .resource-link:hover {
+            transform: translateZ(15px) translateY(-3px);
+            box-shadow: 0 8px 22px rgba(116,67,220,.4);
+        }
+
+        /* =====================================
+           INTERVIEW PREPARATION
+        ===================================== */
+
+        .interview-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 21px;
+            border-radius: 16px;
+            background: linear-gradient(110deg, rgba(137,86,255,.14), rgba(58,206,240,.07));
+            border: 1px solid rgba(165,130,255,.19);
+            margin-bottom: 25px;
+        }
+
+        .interview-summary h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .interview-summary p {
+            color: #bdb8d6;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .practice-counter {
+            min-width: 105px;
+            text-align: center;
+            padding: 13px 17px;
+            border-radius: 13px;
+            background: rgba(12,13,34,.65);
+            border: 1px solid rgba(170,145,255,.2);
+        }
+
+        .practice-counter strong {
+            display: block;
+            font-size: 23px;
+            color: var(--cyan);
+        }
+
+        .practice-counter span {
+            color: #aaa6c8;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .6px;
+        }
+
+        .interview-progress {
+            margin-bottom: 25px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            color: #c9c3e0;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .interview-progress .progress-track {
+            margin-top: 0;
+            height: 10px;
+        }
+
+        .interview-progress .progress-fill {
+            background: linear-gradient(90deg, #8b5cff, #42e7ed);
+        }
+
+        .interview-skill {
+            margin-top: 28px;
+        }
+
+        .interview-skill-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .interview-skill-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: #c9b5ff;
+            background: rgba(145,98,255,.17);
+            border: 1px solid rgba(160,125,255,.23);
+            font-size: 16px;
+        }
+
+        .interview-skill-heading h3 {
+            font-size: 16px;
+            color: #e5dcff;
+        }
+
+        .interview-skill-heading span {
+            display: block;
+            margin-top: 4px;
+            color: #9994b8;
+            font-size: 10px;
+        }
+
+        .question {
+            padding: 21px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(35,32,72,.85), rgba(18,19,44,.92));
+            border: 1px solid rgba(164,139,255,.16);
+            margin-bottom: 13px;
+            transform-style: preserve-3d;
+            transition: border-color .25s, box-shadow .25s;
+        }
+
+        .question:hover {
+            border-color: rgba(159,122,255,.4);
+            box-shadow: 0 15px 35px rgba(108,74,220,.15);
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .question-number {
+            color: #a98aff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .question-text {
+            color: #f0edff;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 17px;
+            padding: 17px;
+            border-radius: 12px;
+            background: rgba(61,207,207,.055);
+            border: 1px solid rgba(75,220,220,.16);
+            color: #d1e9e9;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .answer.show {
+            display: block;
+            animation: answerIn .25s ease;
+        }
+
+        @keyframes answerIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .answer-label {
+            display: block;
+            color: #5de6e6;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 11px;
+            margin-top: 16px;
+        }
+
+        .toggle-answer {
+            border: 1px solid rgba(165,130,255,.3);
+            background: rgba(135,90,255,.13);
+            color: #d4c2ff;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .toggle-answer:hover {
+            background: rgba(135,90,255,.25);
+        }
+
+        .practice-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #bcb7d5;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .practice-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: #9870ff;
+            cursor: pointer;
+        }
+
+        .question.practiced {
+            border-color: rgba(68,224,182,.38);
+            background: linear-gradient(145deg, rgba(26,68,69,.24), rgba(18,19,44,.88));
+        }
+
+        .practiced-status {
+            display: none;
+            color: #70eac4;
+            font-size: 10px;
+            font-weight: 800;
+            margin-left: auto;
+        }
+
+        .question.practiced .practiced-status {
+            display: inline;
+        }
+
+        /* =====================================
+           CAREER ROADMAP
+        ===================================== */
+
+        .roadmap {
+            position: relative;
+            display: grid;
+            gap: 18px;
+        }
+
+        .roadmap-item {
+            position: relative;
+            padding: 24px 25px;
+            border-left: 4px solid #9266ff;
+            border-radius: 0 16px 16px 0;
+            background: linear-gradient(110deg, rgba(140,100,255,.12), rgba(255,255,255,.025));
+            border-top: 1px solid rgba(255,255,255,.07);
+            border-right: 1px solid rgba(255,255,255,.07);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            transform-style: preserve-3d;
+            transition: .3s;
+        }
+
+        .roadmap-item:hover {
+            border-left-color: var(--cyan);
+            box-shadow: 0 15px 35px rgba(108,74,220,.15);
+        }
+
+        .roadmap-item h3 {
+            color: #c7aaff;
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .roadmap-item p {
+            color: #d0cbe3;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 7px;
+        }
+
+        .roadmap-item strong {
+            color: #75e4ed;
+        }
+
+        /* =====================================
+           ACTION BUTTONS
+        ===================================== */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .download {
+            background: linear-gradient(100deg, #9463ff, #6137df);
+            color: white;
+            box-shadow: 0 8px 25px rgba(112,67,225,.25);
+        }
+
+        .back {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.14);
+            color: #e6e1fa;
+        }
+
+        .action-btn::after,
+        .resource-link::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            transform: skewX(-25deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+            transition: left .6s ease;
+            pointer-events: none;
+        }
+
+        .action-btn:hover::after,
+        .resource-link:hover::after {
+            left: 150%;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255,255,255,.07);
+            text-align: center;
+            padding: 25px;
+            color: #85819f;
+            font-size: 11px;
+        }
+
+        .footer strong {
+            color: #b99aff;
+        }
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media(max-width: 850px) {
+            .score-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .learning-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .score-grid,
+            .two-column,
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .question-top {
+                display: block;
+            }
+
+            .roadmap-item {
+                padding: 20px;
+            }
+
+            .neural-background {
+                opacity: .35;
+            }
+
+            .ambient-glow {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media(pointer: coarse) {
+            .score-card,
+            .learning-card,
+            .role-card,
+            .question,
+            .roadmap-item {
+                transform: none !important;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <div class="container">
+<!-- 3D BACKGROUND -->
+<div class="neural-background">
+    <canvas id="neuralCanvas"></canvas>
+</div>
 
-        <header class="page-header">
-            <h1>SkillBridge AI</h1>
-            <p>Your Resume Skill Gap Analysis</p>
-        </header>
+<div class="ambient-glow glow-one"></div>
+<div class="ambient-glow glow-two"></div>
 
-        <!-- Career Readiness Score -->
-        <section class="score-section">
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="brand">SkillBridge <span>AI</span></a>
+    <a href="{{ url_for('home') }}" class="nav-link">← Back to Home</a>
+</nav>
 
-            <h2>Career Readiness Score</h2>
+<main class="container">
 
-            <div class="readiness-circle">
-                <span>{{ results.career_readiness_score }}%</span>
+    <header class="heading">
+        <div class="eyebrow">✦ AI ANALYSIS COMPLETE</div>
+        <h1>Your career intelligence <span class="gradient">report.</span></h1>
+        <p class="subtitle">
+            Your resume has been analyzed. Explore your scores, skill gaps,
+            career opportunities and personalized learning roadmap.
+        </p>
+    </header>
+
+    <!-- SCORE CARDS -->
+    <section class="score-grid">
+
+        <div class="panel score-card">
+            <div class="score-label">Career Readiness</div>
+            <div class="score-number purple">
+                <span class="count" data-value="{{ results.career_readiness_score }}">0</span>%
             </div>
-
-            <p>Your overall resume alignment indicator for this job.</p>
-
-            <h2>Resume Match Score</h2>
-
-            <div class="score-circle">
-                <span>{{ results.match_percentage }}%</span>
+            <div class="progress-track">
+                <div class="progress-fill" data-progress="{{ results.career_readiness_score }}"></div>
             </div>
+        </div>
 
-            <p>Percentage of required skills found in your resume.</p>
-
-            <h2>Content Similarity Score</h2>
-
-            <div class="similarity-score">
-                {{ results.content_similarity }}%
+        <div class="panel score-card">
+            <div class="score-label">Skill Match</div>
+            <div class="score-number cyan">
+                <span class="count" data-value="{{ results.match_percentage }}">0</span>%
             </div>
-
-            <p>Text similarity between your resume and the job description.</p>
-
-            <p class="score-note">
-                Career Readiness Score = 70% Skill Match + 30% Content Similarity.
-                This is an indicative score, not a prediction of hiring success.
-            </p>
-
-        </section>
-
-        <!-- Job Description Matching Analysis -->
-        <section class="job-match-section">
-
-            <h2>Job Description Matching Analysis</h2>
-
-            <p class="job-match-description">
-                We compared the skills detected in your resume with
-                the skills required in the job description.
-            </p>
-
-            <div class="job-match-summary">
-
-                <div class="job-match-percentage">
-                    <span>{{ results.match_percentage }}%</span>
-                    <p>Overall Job Match</p>
-                </div>
-
-                <div class="job-match-statistics">
-
-                    <div class="job-stat">
-                        <span class="stat-number">
-                            {{ results.required_skills|length }}
-                        </span>
-                        <span class="stat-label">Required Skills</span>
-                    </div>
-
-                    <div class="job-stat">
-                        <span class="stat-number">
-                            {{ results.matched_skills|length }}
-                        </span>
-                        <span class="stat-label">Matched Skills</span>
-                    </div>
-
-                    <div class="job-stat">
-                        <span class="stat-number">
-                            {{ results.missing_skills|length }}
-                        </span>
-                        <span class="stat-label">Missing Skills</span>
-                    </div>
-
-                </div>
-
+            <div class="progress-track">
+                <div class="progress-fill" data-progress="{{ results.match_percentage }}"></div>
             </div>
+        </div>
 
-            <div class="job-match-progress-track">
-                <div
-                    id="job-match-progress-fill"
-                    class="job-match-progress-fill"
-                    data-progress="{{ results.match_percentage }}">
-                </div>
+        <div class="panel score-card">
+            <div class="score-label">Content Similarity</div>
+            <div class="score-number pink">
+                <span class="count" data-value="{{ results.content_similarity }}">0</span>%
             </div>
-
-            <h3>Skills Required by the Job</h3>
-
-            <div class="skill-list">
-
-                {% for skill in results.required_skills %}
-                    <span class="skill-tag">{{ skill }}</span>
-                {% else %}
-                    <p>No supported skills detected.</p>
-                {% endfor %}
-
+            <div class="progress-track">
+                <div class="progress-fill" data-progress="{{ results.content_similarity }}"></div>
             </div>
+        </div>
 
-            <h3>Skills You Already Have</h3>
+    </section>
 
-            <div class="skill-list">
+    <!-- SKILL MATCH -->
+    <section class="panel full-panel">
+        <h2 class="section-title">✦ Your skill analysis</h2>
+        <p class="section-subtitle">
+            A breakdown of your existing skills and the skills required for your target role.
+        </p>
 
-                {% for skill in results.matched_skills %}
-                    <span class="skill-tag matched">{{ skill }}</span>
-                {% else %}
-                    <p>No matching skills detected.</p>
-                {% endfor %}
-
-            </div>
-
-            <h3>Skills You Need to Improve</h3>
-
-            <div class="skill-list">
-
-                {% for skill in results.missing_skills %}
-                    <span class="skill-tag missing">{{ skill }}</span>
-                {% else %}
-                    <p>Excellent! You have all the detected required skills.</p>
-                {% endfor %}
-
-            </div>
-
-            <div class="job-match-insight">
-
-                {% if results.match_percentage >= 80 %}
-
-                    <h3>Excellent Skill Match!</h3>
-
-                    <p>
-                        Your resume contains most of the skills detected
-                        in this job description. Continue strengthening
-                        your practical experience.
-                    </p>
-
-                {% elif results.match_percentage >= 50 %}
-
-                    <h3>Good Progress!</h3>
-
-                    <p>
-                        You already have several required skills.
-                        Focus on learning the missing skills to improve
-                        your job match.
-                    </p>
-
-                {% else %}
-
-                    <h3>Learning Opportunity!</h3>
-
-                    <p>
-                        Your resume currently matches a smaller portion
-                        of the detected job requirements. Follow the
-                        learning recommendations below to build your skills.
-                    </p>
-
-                {% endif %}
-
-            </div>
-
-        </section>
-
-        <!-- NEW: Resume Improvement Assistant -->
-        <section class="resume-improvement-section">
-
-            <h2>Resume Improvement Assistant</h2>
-
-            <p>
-                Review your resume wording, check important sections,
-                and get suggestions to improve your resume for the selected job.
-            </p>
-
-            <!-- Weak Sentence Improvements -->
-            <div class="improvement-subsection">
-
-                <h3>Improve Your Resume Wording</h3>
-
-                {% for item in resume_improvements.improvements %}
-
-                    <div class="improvement-card">
-
-                        <p><strong>Original wording:</strong></p>
-
-                        <p class="original-text">
-                            {{ item.original }}
-                        </p>
-
-                        <p><strong>Suggested wording:</strong></p>
-
-                        <p class="suggested-text">
-                            {{ item.suggested }}
-                        </p>
-
-                        <p class="improvement-reason">
-                            {{ item.reason }}
-                        </p>
-
-                    </div>
-
-                {% else %}
-
-                    <p>
-                        No common weak phrases were detected.
-                        Continue using clear, action-oriented descriptions.
-                    </p>
-
-                {% endfor %}
-
-            </div>
-
-            <!-- Resume Section Analysis -->
-            <div class="improvement-subsection">
-
-                <h3>Resume Section Analysis</h3>
-
-                <p><strong>Sections detected in your resume:</strong></p>
-
+        <div class="two-column">
+            <div>
+                <h3 class="section-title cyan" style="font-size:14px;">Matched Skills</h3>
                 <div class="skill-list">
-
-                    {% for section in resume_improvements.present_sections %}
-
-                        <span class="skill-tag matched">
-                            {{ section }}
-                        </span>
-
+                    {% for skill in results.matched_skills %}
+                        <span class="skill good">{{ skill }}</span>
                     {% else %}
-
-                        <p>No common resume sections were detected.</p>
-
+                        <p class="empty">No matched skills found.</p>
                     {% endfor %}
-
                 </div>
+            </div>
 
-                <p><strong>Sections you may need to add:</strong></p>
-
+            <div>
+                <h3 class="section-title pink" style="font-size:14px;">Missing Skills</h3>
                 <div class="skill-list">
-
-                    {% for section in resume_improvements.missing_sections %}
-
-                        <span class="skill-tag missing">
-                            {{ section }}
-                        </span>
-
+                    {% for skill in results.missing_skills %}
+                        <span class="skill missing">{{ skill }}</span>
                     {% else %}
-
-                        <p>All the common resume sections were detected!</p>
-
+                        <p class="empty">No missing skills found.</p>
                     {% endfor %}
-
                 </div>
-
-                <p class="improvement-note">
-                    These are general suggestions. Include a section only
-                    when it is relevant to your background.
-                </p>
-
             </div>
+        </div>
 
-            <!-- Job-Specific Suggestions -->
-            <div class="improvement-subsection">
-
-                <h3>Suggestions for Your Target Job</h3>
-
-                {% for tip in resume_improvements.job_tips %}
-
-                    <div class="job-tip-card">
-                        <span class="tip-icon">✓</span>
-                        <p>{{ tip }}</p>
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-        <!-- Career Role Recommendations -->
-        <section class="career-role-section">
-
-            <h2>Top 3 Recommended Career Roles</h2>
-
-            <p>
-                These roles are suggested based on the skills detected in your resume.
-            </p>
-
-            {% for role in career_recommendations %}
-
-                <div class="career-role-card">
-
-                    <div class="career-role-header">
-
-                        <h3>{{ loop.index }}. {{ role.role }}</h3>
-
-                        <span class="role-score">
-                            {{ role.score }}% Match
-                        </span>
-
-                    </div>
-
-                    <p><strong>Skills You Already Have:</strong></p>
-
-                    <div class="skill-list">
-
-                        {% for skill in role.matched_skills %}
-                            <span class="skill-tag matched">{{ skill }}</span>
-                        {% else %}
-                            <span>No matching skills detected.</span>
-                        {% endfor %}
-
-                    </div>
-
-                    <p><strong>Skills to Learn:</strong></p>
-
-                    <div class="skill-list">
-
-                        {% for skill in role.missing_skills %}
-                            <span class="skill-tag missing">{{ skill }}</span>
-                        {% else %}
-                            <span>You have all the listed skills for this role!</span>
-                        {% endfor %}
-
-                    </div>
-
-                </div>
-
+        <h3 class="section-title" style="font-size:14px;">Skills identified in your resume</h3>
+        <div class="skill-list">
+            {% for skill in results.resume_skills %}
+                <span class="skill">{{ skill }}</span>
+            {% else %}
+                <p class="empty">No skills were identified.</p>
             {% endfor %}
+        </div>
+    </section>
 
-        </section>
+    <!-- RESUME IMPROVEMENTS -->
+    <section class="panel full-panel">
+        <h2 class="section-title">✧ Resume improvement insights</h2>
 
-        <!-- Skills Found in Resume -->
-        <section class="skill-section">
-
-            <h2>Skills Found in Your Resume</h2>
-
-            <div class="skill-list">
-
-                {% for skill in results.resume_skills %}
-                    <span class="skill-tag">{{ skill }}</span>
-                {% else %}
-                    <p>No supported skills were found.</p>
-                {% endfor %}
-
+        <div class="two-column">
+            <div>
+                <h3 class="section-title cyan" style="font-size:14px;">Suggested Improvements</h3>
+                <div class="content-list">
+                    {% for item in resume_improvements.improvements %}
+                        <div class="content-item">✦ {{ item }}</div>
+                    {% else %}
+                        <p class="empty">No improvement suggestions available.</p>
+                    {% endfor %}
+                </div>
             </div>
 
-        </section>
+            <div>
+                <h3 class="section-title purple" style="font-size:14px;">Job-specific Tips</h3>
+                <div class="content-list">
+                    {% for item in resume_improvements.job_tips %}
+                        <div class="content-item">✦ {{ item }}</div>
+                    {% else %}
+                        <p class="empty">No additional tips available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
 
-        <!-- Personalized Learning Recommendations -->
-        <section class="recommendation-section">
+        <div class="two-column">
+            <div>
+                <h3 class="section-title cyan" style="font-size:14px;">Present Sections</h3>
+                <div class="skill-list">
+                    {% for item in resume_improvements.present_sections %}
+                        <span class="skill good">{{ item }}</span>
+                    {% else %}
+                        <p class="empty">No sections listed.</p>
+                    {% endfor %}
+                </div>
+            </div>
 
-            <h2>Personalized Learning Recommendations</h2>
+            <div>
+                <h3 class="section-title pink" style="font-size:14px;">Missing Sections</h3>
+                <div class="skill-list">
+                    {% for item in resume_improvements.missing_sections %}
+                        <span class="skill missing">{{ item }}</span>
+                    {% else %}
+                        <p class="empty">No missing sections listed.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER RECOMMENDATIONS -->
+    <section class="panel full-panel">
+        <h2 class="section-title">↗ Recommended career opportunities</h2>
+        <p class="section-subtitle">
+            Explore roles that align with your current skill profile.
+        </p>
+
+        <div class="role-grid">
+            {% for role in career_recommendations %}
+                <div class="role-card">
+                    <h3>{{ role.role }}</h3>
+                    <div class="role-score">{{ role.score }}%</div>
+
+                    <div class="small-label">MATCHED SKILLS</div>
+                    <div class="mini-tags">
+                        {% for skill in role.matched_skills %}
+                            <span class="mini-tag">{{ skill }}</span>
+                        {% else %}
+                            <span class="mini-tag">No matched skills</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="small-label">SKILLS TO DEVELOP</div>
+                    <div class="mini-tags">
+                        {% for skill in role.missing_skills %}
+                            <span class="mini-tag">{{ skill }}</span>
+                        {% else %}
+                            <span class="mini-tag">No missing skills</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <p class="empty">No career recommendations available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- PERSONALIZED LEARNING PATH -->
+    <section class="panel full-panel" id="learning-path">
+
+        <div class="eyebrow">✦ YOUR PERSONAL DEVELOPMENT PLAN</div>
+        <h2 class="section-title" style="font-size:25px; margin-top:12px;">
+            Your personalized learning path
+        </h2>
+
+        <p class="section-subtitle">
+            Turn your skill gaps into learning opportunities with courses,
+            practical projects and useful learning resources.
+        </p>
+
+        <div class="learning-intro">
+            <h3>Build your next skill. Unlock your next opportunity.</h3>
+            <p>
+                Each recommendation below focuses on a skill identified as missing
+                from your resume. Learn the concept, practice it through a project
+                and strengthen your career profile.
+            </p>
+        </div>
+
+        <div class="learning-grid">
 
             {% for item in recommendations %}
+                <article class="learning-card">
 
-                <div class="recommendation-card">
+                    <div class="learning-top">
+                        <div class="learning-number">
+                            {{ "%02d"|format(loop.index) }}
+                        </div>
+                        <span class="learning-badge">SKILL TO DEVELOP</span>
+                    </div>
 
                     <h3>{{ item.skill }}</h3>
 
-                    <p><strong>Course:</strong> {{ item.course }}</p>
+                    <div class="learning-detail">
+                        <strong>Recommended course</strong>
+                        <p>{{ item.course }}</p>
+                    </div>
 
-                    <p><strong>Platform:</strong> {{ item.platform }}</p>
+                    <div class="learning-detail">
+                        <strong>Learning platform</strong>
+                        <p>{{ item.platform }}</p>
+                    </div>
 
-                    <a href="{{ item.url }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="resource-link">
-                        Start Learning
-                    </a>
+                    <div class="learning-detail">
+                        <strong>Practical project idea</strong>
+                        <p>{{ item.project }}</p>
+                    </div>
 
-                    <p class="project-text">
-                        <strong>Practice Project:</strong> {{ item.project }}
-                    </p>
+                    {% if item.url %}
+                        <a class="resource-link"
+                           href="{{ item.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Start Learning Now ↗
+                        </a>
+                    {% endif %}
 
-                </div>
-
+                </article>
             {% else %}
-
-                <p>
-                    You already have all the skills detected in this job description!
+                <p class="empty">
+                    No learning recommendations available. Your current resume
+                    may already contain the identified required skills.
                 </p>
-
             {% endfor %}
 
-        </section>
+        </div>
+    </section>
 
-        <!-- Personalized Interview Preparation -->
-        <section class="interview-section">
+    <!-- INTERVIEW PREPARATION -->
+    <section class="panel full-panel" id="interview-preparation">
 
-            <h2>Personalized Interview Preparation</h2>
+        <div class="eyebrow">✦ GET INTERVIEW READY</div>
 
-            <p>
-                Practise these technical questions and check your sample answers
-                to prepare for your interviews.
-            </p>
+        <h2 class="section-title" style="font-size:25px; margin-top:12px;">
+            Interview preparation
+        </h2>
 
-            <div class="practice-progress">
+        <p class="section-subtitle">
+            Practice technical questions based on the skills you need to improve.
+            Reveal the suggested answers when you're ready.
+        </p>
 
-                <h3>Your Practice Progress</h3>
-
-                <p id="progress-text">0 of 0 questions completed</p>
-
-                <div class="progress-track">
-                    <div id="progress-fill" class="progress-fill"></div>
-                </div>
-
-                <p id="progress-percentage">0% Completed</p>
-
+        <div class="interview-summary">
+            <div>
+                <h3>Your personal interview practice room</h3>
+                <p>
+                    Try answering each question yourself before revealing its
+                    suggested answer. Mark questions as practiced to track your progress.
+                </p>
             </div>
 
-            {% set question_number = namespace(value=0) %}
+            <div class="practice-counter">
+                <strong id="practice-count">0/0</strong>
+                <span>COMPLETED</span>
+            </div>
+        </div>
+
+        <div class="interview-progress">
+            <div class="progress-heading">
+                <span>Interview preparation progress</span>
+                <span id="practice-percentage">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="practice-progress"></div>
+            </div>
+        </div>
+
+        {% if interview_questions %}
 
             {% for skill, questions in interview_questions.items() %}
 
-                <div class="interview-card">
+                <div class="interview-skill">
 
-                    <h3>{{ skill }} Interview Questions</h3>
+                    <div class="interview-skill-heading">
+                        <div class="interview-skill-icon">✧</div>
 
-                    {% for item in questions %}
+                        <div>
+                            <h3>{{ skill }}</h3>
+                            <span>{{ questions|length }} practice questions</span>
+                        </div>
+                    </div>
 
-                        {% set question_number.value = question_number.value + 1 %}
+                    {% for question in questions %}
 
-                        <div class="practice-question">
+                        <article class="question" data-question-card>
 
-                            <p class="question-text">
-                                <strong>
-                                    Question {{ question_number.value }}:
-                                </strong>
+                            <div class="question-top">
+                                <div>
+                                    <div class="question-number">
+                                        QUESTION {{ loop.index }}
+                                    </div>
 
-                                {{ item.question }}
-                            </p>
+                                    <p class="question-text">
+                                        {{ question.question }}
+                                    </p>
+                                </div>
+                            </div>
 
-                            <button
-                                type="button"
-                                class="answer-button"
-                                onclick="toggleAnswer(this)">
-                                Show Answer
-                            </button>
+                            <div class="answer">
+                                <span class="answer-label">✦ SUGGESTED ANSWER</span>
+                                {{ question.answer }}
+                            </div>
 
-                            <div class="sample-answer" hidden>
+                            <div class="question-actions">
 
-                                <strong>Sample Answer:</strong>
+                                <button type="button" class="toggle-answer">
+                                    Show Answer ↓
+                                </button>
 
-                                <p>{{ item.answer }}</p>
+                                <label class="practice-label">
+                                    <input type="checkbox" class="practice-checkbox">
+                                    I have practiced this
+                                </label>
+
+                                <span class="practiced-status">
+                                    ✓ COMPLETED
+                                </span>
 
                             </div>
 
-                            <label class="practice-check">
-
-                                <input
-                                    type="checkbox"
-                                    class="practice-checkbox"
-                                    onchange="updateProgress()">
-
-                                Mark as Practised
-
-                            </label>
-
-                        </div>
+                        </article>
 
                     {% endfor %}
 
                 </div>
 
-            {% else %}
-
-                <p>
-                    Great! No missing skills were detected.
-                    Keep practising your existing technical skills!
-                </p>
-
             {% endfor %}
 
-        </section>
+        {% else %}
 
-        <!-- Personalized Learning Roadmap -->
-        <section class="roadmap-section">
+            <p class="empty">
+                No interview questions are available for the missing skills
+                identified in this analysis.
+            </p>
 
-            <h2>Your Personalized Learning Roadmap</h2>
+        {% endif %}
 
-            {% for stage in roadmap %}
+    </section>
 
-                <div class="roadmap-card">
+    <!-- CAREER ROADMAP -->
+    <section class="panel full-panel">
 
-                    <span class="week-label">
-                        Stage {{ stage.stage }}
-                    </span>
+        <div class="eyebrow">✦ YOUR NEXT CAREER MILESTONES</div>
 
-                    <h3>{{ stage.skill }}</h3>
+        <h2 class="section-title" style="font-size:25px; margin-top:12px;">
+            Your career growth roadmap
+        </h2>
+
+        <p class="section-subtitle">
+            Follow these learning stages to strengthen your technical knowledge
+            and work towards your career goals.
+        </p>
+
+        <div class="roadmap">
+
+            {% for item in roadmap %}
+
+                <div class="roadmap-item">
+                    <h3>{{ item.stage }} — {{ item.skill }}</h3>
 
                     <p>
-                        <strong>Learning Task:</strong> {{ stage.task }}
+                        <strong>Learning task:</strong>
+                        {{ item.task }}
                     </p>
 
                     <p>
-                        <strong>Project:</strong> {{ stage.project }}
+                        <strong>Suggested project:</strong>
+                        {{ item.project }}
                     </p>
-
                 </div>
 
             {% else %}
 
-                <p>
-                    No additional learning stages are needed based on this analysis.
-                </p>
+                <p class="empty">No roadmap stages available.</p>
 
             {% endfor %}
 
-        </section>
+        </div>
 
-        <!-- PDF Download -->
-        <section class="download-section">
+    </section>
 
-            <h2>Your Report Is Ready!</h2>
+    <!-- ACTIONS -->
+    <div class="actions">
 
-            <p>
-                Download your resume analysis, career readiness score,
-                job match analysis, skill gaps, recommendations,
-                interview questions, and roadmap as a PDF.
-            </p>
-
-            <a href="{{ url_for('download_report', filename=report_filename) }}"
-               class="download-button">
-                Download PDF Report
+        {% if report_filename %}
+            <a class="action-btn download"
+               href="{{ url_for('download_report', filename=report_filename) }}">
+                ↓ Download PDF Report
             </a>
+        {% endif %}
 
-        </section>
-
-        <a href="{{ url_for('home') }}" class="back-link">
-            Analyze Another Resume
+        <a class="action-btn back" href="{{ url_for('home') }}">
+            ↺ Analyze Another Resume
         </a>
 
     </div>
 
-    <script>
+</main>
 
-        // Show and hide sample answers
-        function toggleAnswer(button) {
+<footer class="footer">
+    Built with intelligence and ambition · <strong>SkillBridge AI</strong>
+</footer>
 
-            const answer = button.nextElementSibling;
+<!-- THREE.JS 3D ANIMATION -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-            if (answer.hidden) {
-                answer.hidden = false;
-                button.textContent = "Hide Answer";
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // ANIMATED SCORE NUMBERS
+    // =====================================
+
+    document.querySelectorAll(".count").forEach(element => {
+
+        const target = Number(element.dataset.value) || 0;
+        const duration = 1200;
+        const start = performance.now();
+
+        function update(now) {
+
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            element.textContent = Math.round(target * eased);
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
+        }
+
+        requestAnimationFrame(update);
+    });
+
+    // =====================================
+    // SCORE PROGRESS BARS
+    // =====================================
+
+    document.querySelectorAll(".score-card .progress-fill").forEach(bar => {
+
+        const value = Math.max(
+            0,
+            Math.min(100, Number(bar.dataset.progress) || 0)
+        );
+
+        requestAnimationFrame(() => {
+            bar.style.width = value + "%";
+        });
+    });
+
+    // =====================================
+    // SHOW / HIDE INTERVIEW ANSWERS
+    // =====================================
+
+    document.querySelectorAll(".toggle-answer").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const questionCard = button.closest(".question");
+            const answer = questionCard.querySelector(".answer");
+
+            answer.classList.toggle("show");
+
+            if (answer.classList.contains("show")) {
+                button.textContent = "Hide Answer ↑";
             } else {
-                answer.hidden = true;
-                button.textContent = "Show Answer";
+                button.textContent = "Show Answer ↓";
             }
+        });
+    });
 
-        }
+    // =====================================
+    // INTERVIEW PRACTICE PROGRESS
+    // =====================================
 
-        // Update interview practice progress
-        function updateProgress() {
+    const checkboxes = document.querySelectorAll(".practice-checkbox");
+    const practiceCount = document.getElementById("practice-count");
+    const practicePercentage = document.getElementById("practice-percentage");
+    const practiceProgress = document.getElementById("practice-progress");
 
-            const checkboxes = document.querySelectorAll(
-                ".practice-checkbox"
+    function updatePracticeProgress() {
+
+        const total = checkboxes.length;
+
+        const completed = document.querySelectorAll(
+            ".practice-checkbox:checked"
+        ).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        practiceCount.textContent = completed + "/" + total;
+        practicePercentage.textContent = percentage + "%";
+        practiceProgress.style.width = percentage + "%";
+    }
+
+    checkboxes.forEach(checkbox => {
+
+        checkbox.addEventListener("change", () => {
+
+            const card = checkbox.closest(".question");
+
+            card.classList.toggle("practiced", checkbox.checked);
+
+            updatePracticeProgress();
+        });
+    });
+
+    updatePracticeProgress();
+
+    // =====================================
+    // 3D NEURAL SPHERE
+    // =====================================
+
+    const canvas = document.getElementById("neuralCanvas");
+
+    if (!canvas || typeof THREE === "undefined") {
+        console.warn("Three.js could not load. The normal page will still work.");
+        return;
+    }
+
+    try {
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            55,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+
+        camera.position.z = 8;
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 1.7)
+        );
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+
+        // MAIN NEURAL SPHERE
+
+        const sphereGeometry = new THREE.IcosahedronGeometry(2.05, 3);
+
+        const sphereMaterial = new THREE.MeshBasicMaterial({
+            color: 0x986bff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28
+        });
+
+        const neuralSphere = new THREE.Mesh(
+            sphereGeometry,
+            sphereMaterial
+        );
+
+        scene.add(neuralSphere);
+
+        // INNER CORE
+
+        const coreGeometry = new THREE.SphereGeometry(1.15, 32, 32);
+
+        const coreMaterial = new THREE.MeshBasicMaterial({
+            color: 0x673bca,
+            transparent: true,
+            opacity: 0.09
+        });
+
+        const core = new THREE.Mesh(coreGeometry, coreMaterial);
+
+        scene.add(core);
+
+        // ORBITAL RINGS
+
+        const rings = [];
+
+        for (let i = 0; i < 3; i++) {
+
+            const geometry = new THREE.TorusGeometry(
+                2.5 + i * 0.25,
+                0.008,
+                8,
+                120
             );
 
-            const completed = document.querySelectorAll(
-                ".practice-checkbox:checked"
-            ).length;
+            const material = new THREE.MeshBasicMaterial({
+                color: i % 2 === 0 ? 0x986bff : 0x4be5f2,
+                transparent: true,
+                opacity: 0.4
+            });
 
-            const total = checkboxes.length;
+            const ring = new THREE.Mesh(geometry, material);
 
-            const percentage = total > 0
-                ? Math.round((completed / total) * 100)
-                : 0;
+            ring.rotation.x = Math.PI / (2.4 + i * 0.5);
+            ring.rotation.y = i * 0.8;
 
-            document.getElementById("progress-text").textContent =
-                completed + " of " + total + " questions completed";
-
-            document.getElementById("progress-percentage").textContent =
-                percentage + "% Completed";
-
-            document.getElementById("progress-fill").style.width =
-                percentage + "%";
-
+            scene.add(ring);
+            rings.push(ring);
         }
 
-        // Update job match progress bar
-        function updateJobMatchProgress() {
+        // FLOATING PARTICLES
 
-            const progressBar = document.getElementById(
-                "job-match-progress-fill"
+        const particleCount = window.innerWidth < 600 ? 450 : 900;
+
+        const positions = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount; i++) {
+
+            positions[i * 3] = (Math.random() - 0.5) * 15;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+        }
+
+        const particleGeometry = new THREE.BufferGeometry();
+
+        particleGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(positions, 3)
+        );
+
+        const particleMaterial = new THREE.PointsMaterial({
+            color: 0x91a5ff,
+            size: 0.025,
+            transparent: true,
+            opacity: 0.7,
+            sizeAttenuation: true
+        });
+
+        const particles = new THREE.Points(
+            particleGeometry,
+            particleMaterial
+        );
+
+        scene.add(particles);
+
+        // GLOWING NEURAL NODES
+
+        for (let i = 0; i < 18; i++) {
+
+            const nodeGeometry = new THREE.SphereGeometry(
+                0.035,
+                12,
+                12
             );
 
-            if (progressBar) {
+            const nodeMaterial = new THREE.MeshBasicMaterial({
+                color: i % 2 === 0 ? 0x4be5f2 : 0xc5a6ff
+            });
 
-                let percentage = Number(
-                    progressBar.dataset.progress
-                );
+            const node = new THREE.Mesh(
+                nodeGeometry,
+                nodeMaterial
+            );
 
-                if (!Number.isFinite(percentage)) {
-                    percentage = 0;
-                }
+            const phi = Math.acos(2 * Math.random() - 1);
+            const theta = Math.random() * Math.PI * 2;
+            const radius = 2.07;
 
-                percentage = Math.max(
-                    0,
-                    Math.min(100, percentage)
-                );
+            node.position.set(
+                radius * Math.sin(phi) * Math.cos(theta),
+                radius * Math.sin(phi) * Math.sin(theta),
+                radius * Math.cos(phi)
+            );
 
-                progressBar.style.width = percentage + "%";
-
-            }
-
+            neuralSphere.add(node);
         }
 
-        updateProgress();
-        updateJobMatchProgress();
+        // MOUSE MOVEMENT
 
-    </script>
+        let mouseX = 0;
+        let mouseY = 0;
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.addEventListener("pointermove", event => {
+
+            mouseX = (event.clientX / window.innerWidth - 0.5) * 0.7;
+            mouseY = (event.clientY / window.innerHeight - 0.5) * 0.7;
+
+        }, { passive: true });
+
+        // 3D CARD TILT
+
+        const tiltCards = document.querySelectorAll(
+            ".score-card, .learning-card, .role-card, .question, .roadmap-item"
+        );
+
+        if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+
+            tiltCards.forEach(card => {
+
+                card.addEventListener("pointermove", event => {
+
+                    const rect = card.getBoundingClientRect();
+
+                    const x = (event.clientX - rect.left) / rect.width;
+                    const y = (event.clientY - rect.top) / rect.height;
+
+                    const rotateY = (x - 0.5) * 7;
+                    const rotateX = (0.5 - y) * 7;
+
+                    card.style.transform =
+                        `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+                });
+
+                card.addEventListener("pointerleave", () => {
+                    card.style.transform = "";
+                });
+            });
+        }
+
+        // ANIMATION LOOP
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            if (!reducedMotion) {
+
+                neuralSphere.rotation.y += 0.0018;
+                neuralSphere.rotation.x += 0.0008;
+
+                core.rotation.y -= 0.001;
+
+                rings.forEach((ring, index) => {
+                    ring.rotation.z += 0.0008 * (index + 1);
+                });
+
+                particles.rotation.y += 0.00015;
+
+                neuralSphere.rotation.y += mouseX * 0.001;
+                neuralSphere.rotation.x += mouseY * 0.001;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // RESPONSIVE CANVAS
+
+        window.addEventListener("resize", () => {
+
+            camera.aspect = window.innerWidth / window.innerHeight;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
+
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, 1.7)
+            );
+        });
+
+    } catch (error) {
+
+        console.error("3D background could not initialize:", error);
+
+    }
+
+});
+</script>
 
 </body>
 </html>
